@@ -119,20 +119,40 @@ footer{position:relative;z-index:2;background:var(--kreide);border-top:1px solid
 .sheet .bottom{margin-top:48px}
 
 
-/* Login: ein Blatt wie Impressum und Datenschutz, darin nur das Formular */
-.lg{max-width:380px;margin:0 auto;padding-top:min(12vh,96px)}
-.lg h1{margin:0 0 28px;font-weight:500;font-size:clamp(38px,6vw,56px);line-height:1.02;letter-spacing:-.045em}
-.lg form{display:grid;gap:16px}
-.lg label{display:grid;gap:7px;font-size:14px;font-weight:600}
-.lg input{font:500 16px/1.3 var(--display);color:var(--papier-text);background:var(--papier-card);border:1px solid var(--papier-line);border-radius:12px;height:48px;padding:0 14px;width:100%}
-.lg input:hover{border-color:var(--papier-muted)}
-.lg input:focus{outline:none;border-color:var(--tinte);box-shadow:0 0 0 1px var(--tinte)}
-.lg button{margin-top:6px;height:48px;border:0;border-radius:999px;background:var(--tinte);color:var(--kreide);font:600 15px/1 var(--display);cursor:pointer}
-.lg button:hover{opacity:.9}
-.sheet .lg-err{margin:0 0 16px;font-size:15px;font-weight:600;color:#B3261E}
-.sheet .lg-more{margin:22px 0 0;font-size:14px}
-.sheet .lg-more a{color:var(--papier-text);text-decoration:none;border-bottom:1px solid var(--papier-line);padding-bottom:2px}
-.sheet .lg-more a:hover{border-bottom-color:var(--papier-text)}
+/* Login: ein Blatt, auf dem das o lebt. Beim Passwort wird es Nacht und die Fuge schließt sich; beim Anmelden geht es durch das o hindurch. */
+.lgx{position:relative;min-height:100vh;display:flex;flex-direction:column}
+@supports (height:1svh){.lgx{min-height:100svh}}
+.lgx-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;padding:0 var(--rand);transition:opacity .35s}
+.lgx-top img{display:block;width:112px;height:auto}
+.lgx-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:5vw;padding:0 var(--rand) 8vh max(var(--rand),9vw)}
+.lgx-form{position:relative;z-index:2;width:100%;max-width:470px;transition:opacity .35s}
+.lgx-k{margin:0 0 24px;font:500 12px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--nebel)}
+.lgx h1{margin:0 0 48px;font-weight:500;font-size:clamp(40px,5.2vw,84px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.lgx h1 i{font-style:normal;color:var(--glut)}
+.lgx label{display:block;margin:0 0 28px}
+.lgx label span{display:block;margin-bottom:4px;font:500 11px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--nebel)}
+.lgx input{display:block;width:100%;font:500 clamp(20px,1.7vw,26px)/1.3 var(--display);letter-spacing:-.01em;color:var(--tinte);background:transparent;border:0;border-bottom:1px solid var(--linie);border-radius:0;padding:8px 0 12px;outline:none;transition:border-color .3s}
+.lgx input:hover{border-bottom-color:var(--nebel)}
+.lgx input:focus{border-bottom-color:var(--tinte)}
+.lgx input:-webkit-autofill{-webkit-text-fill-color:var(--tinte);box-shadow:0 0 0 100px var(--kreide) inset}
+.lgx-go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:40px}
+.lgx button{height:54px;padding:0 32px;border:0;border-radius:999px;background:var(--tinte);color:var(--kreide);font:600 16px/1 var(--display);cursor:pointer;transition:opacity .2s}
+.lgx button:hover{opacity:.88}
+.sheet .lgx-more{font-size:14px;color:var(--tinte);text-decoration:none;border-bottom:1px solid var(--linie);padding-bottom:2px}
+.sheet .lgx-more:hover{border-bottom-color:var(--tinte)}
+.sheet .lgx-err{max-width:none;margin:-22px 0 26px;font-size:15px;font-weight:600;color:#B3261E}
+.lgx-o{display:block;justify-self:center;width:min(44vw,72vh);height:auto;overflow:visible;pointer-events:none}
+html.js .lgx .rise{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+html.js .lgx.on .rise{opacity:1;transform:none}
+html.js .lgx.still .rise{transition:none!important}
+.lgx.fly .lgx-form,.lgx.fly .lgx-top{opacity:0;pointer-events:none}
+#login.flug{overflow:hidden}
+@media (max-width:900px){
+  .lgx-top{height:68px}.lgx-top img{width:92px}
+  .lgx-body{grid-template-columns:1fr;align-content:start;gap:4vh;padding:1vh var(--rand) 6vh}
+  .lgx-o{order:-1;justify-self:start;width:min(40vw,24vh)}
+  .lgx-form{max-width:none}.lgx h1{margin-bottom:34px}
+}
 
 @media (max-width:640px){
   .top{height:68px}
@@ -199,20 +219,26 @@ footer{position:relative;z-index:2;background:var(--kreide);border-top:1px solid
 </footer>
 
 <section class="sheet" id="login" role="dialog" aria-modal="true" aria-labelledby="lg-h">
-  <div class="sheet-in gut">
-    <div class="sheet-top">
+  <div class="lgx" id="lgx">
+    <div class="lgx-top">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYyLjAgLTcwMC4wIDMzNjIuMCA5MDAuMCIgd2lkdGg9IjMzNjIiIGhlaWdodD0iOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlByZWRvcmEiPjx0aXRsZT5QcmVkb3JhPC90aXRsZT48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InBnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjIzMjcuNSIgeTE9Ii01MTIuMCIgeDI9IjIzMjcuNSIgeTI9IjEyLjAiPjxzdG9wIG9mZnNldD0iMC4wMDAwIiBzdG9wLWNvbG9yPSIjQjcyNjFEIi8+PHN0b3Agb2Zmc2V0PSIwLjMzMzMiIHN0b3AtY29sb3I9IiNFODQ1MkEiLz48c3RvcCBvZmZzZXQ9IjAuNjY2NyIgc3RvcC1jb2xvcj0iI0Y1N0MxRiIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjRjdBOTI4Ii8+PC9saW5lYXJHcmFkaWVudD48Y2xpcFBhdGggaWQ9InBMIj48cGF0aCBkPSJNMjMxMC41IC01MTEuNlYtMzg5LjAxUTIyODQuMyAtMzg1Ljc3IDIyNjIuNSAtMzcyUTIyMzQgLTM1NCAyMjE4IC0zMjIuNVEyMjAyIC0yOTEgMjIwMiAtMjUwUTIyMDIgLTIwOSAyMjE4IC0xNzcuNVEyMjM0IC0xNDYgMjI2MyAtMTI4UTIyODQuNTQgLTExNC42MyAyMzEwLjUgLTExMS4xOVYxMS40OVEyMjQ1LjY2IDcuODcgMjE5My41IC0yMS41UTIxMzQgLTU1IDIxMDAuNSAtMTE0UTIwNjcgLTE3MyAyMDY3IC0yNTBRMjA2NyAtMzI3IDIxMDAgLTM4NlEyMTMzIC00NDUgMjE5MiAtNDc4LjVRMjI0NC41MiAtNTA4LjMyIDIzMTAuNSAtNTExLjZaIi8+PC9jbGlwUGF0aD48Y2xpcFBhdGggaWQ9InBSIj48cGF0aCBkPSJNMjM0NC41IDExLjY0Vi0xMTAuODNRMjM3Mi4wMiAtMTEzLjg3IDIzOTQgLTEyOFEyNDIyIC0xNDYgMjQzNy41IC0xNzcuNVEyNDUzIC0yMDkgMjQ1MyAtMjUwUTI0NTMgLTI5MSAyNDM3IC0zMjIuNVEyNDIxIC0zNTQgMjM5Mi41IC0zNzJRMjM3MC45MyAtMzg1LjYyIDIzNDQuNSAtMzg4LjkzVi01MTEuNTZRMjQxMC44IC01MDguMTQgMjQ2MyAtNDc4LjVRMjUyMiAtNDQ1IDI1NTUgLTM4NlEyNTg4IC0zMjcgMjU4OCAtMjUwUTI1ODggLTE3MyAyNTU1IC0xMTRRMjUyMiAtNTUgMjQ2My41IC0yMS41UTI0MTEuMDQgOC41NCAyMzQ0LjUgMTEuNjRaIi8+PC9jbGlwUGF0aD48bGluZWFyR3JhZGllbnQgaWQ9InBnbCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iLTUxMi4wMCIgeDI9IjAiIHkyPSIxMi4wMCI+PHN0b3Agb2Zmc2V0PSIwLjAwMDAiIHN0b3AtY29sb3I9IiNCNzI2MUQiLz48c3RvcCBvZmZzZXQ9IjAuMDAyNCIgc3RvcC1jb2xvcj0iI0JDMjkxRSIvPjxzdG9wIG9mZnNldD0iMC4wMDk2IiBzdG9wLWNvbG9yPSIjQzAyQzFGIi8+PHN0b3Agb2Zmc2V0PSIwLjAyMTUiIHN0b3AtY29sb3I9IiNDNTJGMjEiLz48c3RvcCBvZmZzZXQ9IjAuMDM4MSIgc3RvcC1jb2xvcj0iI0M5MzIyMiIvPjxzdG9wIG9mZnNldD0iMC4wNTkwIiBzdG9wLWNvbG9yPSIjQ0UzNTIzIi8+PHN0b3Agb2Zmc2V0PSIwLjA4NDMiIHN0b3AtY29sb3I9IiNEMjM4MjQiLz48c3RvcCBvZmZzZXQ9IjAuMTEzNSIgc3RvcC1jb2xvcj0iI0Q3M0IyNSIvPjxzdG9wIG9mZnNldD0iMC4xNDY0IiBzdG9wLWNvbG9yPSIjREMzRDI3Ii8+PHN0b3Agb2Zmc2V0PSIwLjE4MjgiIHN0b3AtY29sb3I9IiNFMDQwMjgiLz48c3RvcCBvZmZzZXQ9IjAuMjIyMiIgc3RvcC1jb2xvcj0iI0U1NDMyOSIvPjxzdG9wIG9mZnNldD0iMC4yNjQzIiBzdG9wLWNvbG9yPSIjRTg0NzJBIi8+PHN0b3Agb2Zmc2V0PSIwLjMwODciIHN0b3AtY29sb3I9IiNFQTREMjkiLz48c3RvcCBvZmZzZXQ9IjAuMzU0OSIgc3RvcC1jb2xvcj0iI0VCNTMyOCIvPjxzdG9wIG9mZnNldD0iMC40MDI1IiBzdG9wLWNvbG9yPSIjRUM1ODI4Ii8+PHN0b3Agb2Zmc2V0PSIwLjQ1MTAiIHN0b3AtY29sb3I9IiNFRTVEMjciLz48c3RvcCBvZmZzZXQ9IjAuNTAwMCIgc3RvcC1jb2xvcj0iI0VGNjIyNiIvPjxzdG9wIG9mZnNldD0iMC41NDkwIiBzdG9wLWNvbG9yPSIjRjA2NzI1Ii8+PHN0b3Agb2Zmc2V0PSIwLjU5NzUiIHN0b3AtY29sb3I9IiNGMTZDMjQiLz48c3RvcCBvZmZzZXQ9IjAuNjQ1MSIgc3RvcC1jb2xvcj0iI0YyNzEyMiIvPjxzdG9wIG9mZnNldD0iMC42OTEzIiBzdG9wLWNvbG9yPSIjRjQ3NjIxIi8+PHN0b3Agb2Zmc2V0PSIwLjczNTciIHN0b3AtY29sb3I9IiNGNTdBMjAiLz48c3RvcCBvZmZzZXQ9IjAuNzc3OCIgc3RvcC1jb2xvcj0iI0Y1N0YyMCIvPjxzdG9wIG9mZnNldD0iMC44MTcyIiBzdG9wLWNvbG9yPSIjRjY4MzIwIi8+PHN0b3Agb2Zmc2V0PSIwLjg1MzYiIHN0b3AtY29sb3I9IiNGNjg4MjEiLz48c3RvcCBvZmZzZXQ9IjAuODg2NSIgc3RvcC1jb2xvcj0iI0Y2OEMyMiIvPjxzdG9wIG9mZnNldD0iMC45MTU3IiBzdG9wLWNvbG9yPSIjRjY5MDIzIi8+PHN0b3Agb2Zmc2V0PSIwLjk0MTAiIHN0b3AtY29sb3I9IiNGNzk0MjQiLz48c3RvcCBvZmZzZXQ9IjAuOTYxOSIgc3RvcC1jb2xvcj0iI0Y3OTkyNSIvPjxzdG9wIG9mZnNldD0iMC45Nzg1IiBzdG9wLWNvbG9yPSIjRjc5RDI1Ii8+PHN0b3Agb2Zmc2V0PSIwLjk5MDQiIHN0b3AtY29sb3I9IiNGN0ExMjYiLz48c3RvcCBvZmZzZXQ9IjAuOTk3NiIgc3RvcC1jb2xvcj0iI0Y3QTUyNyIvPjxzdG9wIG9mZnNldD0iMS4wMDAwIiBzdG9wLWNvbG9yPSIjRjdBOTI4Ii8+PC9saW5lYXJHcmFkaWVudD48Y2xpcFBhdGggaWQ9InBPIj48cGF0aCBkPSJNMjMyOSAxMlEyMjUzIDEyIDIxOTMuNSAtMjEuNVEyMTM0IC01NSAyMTAwLjUgLTExNFEyMDY3IC0xNzMgMjA2NyAtMjUwUTIwNjcgLTMyNyAyMTAwIC0zODZRMjEzMyAtNDQ1IDIxOTIgLTQ3OC41UTIyNTEgLTUxMiAyMzI3IC01MTJRMjQwNCAtNTEyIDI0NjMgLTQ3OC41UTI1MjIgLTQ0NSAyNTU1IC0zODZRMjU4OCAtMzI3IDI1ODggLTI1MFEyNTg4IC0xNzMgMjU1NSAtMTE0UTI1MjIgLTU1IDI0NjMuNSAtMjEuNVEyNDA1IDEyIDIzMjkgMTJaTTIzMjkgLTExMFEyMzY2IC0xMTAgMjM5NCAtMTI4UTI0MjIgLTE0NiAyNDM3LjUgLTE3Ny41UTI0NTMgLTIwOSAyNDUzIC0yNTBRMjQ1MyAtMjkxIDI0MzcgLTMyMi41UTI0MjEgLTM1NCAyMzkyLjUgLTM3MlEyMzY0IC0zOTAgMjMyNyAtMzkwUTIyOTEgLTM5MCAyMjYyLjUgLTM3MlEyMjM0IC0zNTQgMjIxOCAtMzIyLjVRMjIwMiAtMjkxIDIyMDIgLTI1MFEyMjAyIC0yMDkgMjIxOCAtMTc3LjVRMjIzNCAtMTQ2IDIyNjMgLTEyOFEyMjkyIC0xMTAgMjMyOSAtMTEwWiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxwYXRoIGZpbGw9IiMxMjEzMTkiIGQ9Ik02MiAyMDBWLTUwMEgxODZMMTkyIC00MjlRMjE3IC00NjkgMjU1LjUgLTQ5MC41UTI5NCAtNTEyIDM0NSAtNTEyUTQxNCAtNTEyIDQ2NC41IC00ODBRNTE1IC00NDggNTQzIC0zODkuNVE1NzEgLTMzMSA1NzEgLTI1MFE1NzEgLTE3MCA1NDMgLTExMVE1MTUgLTUyIDQ2NC41IC0yMFE0MTQgMTIgMzQ1IDEyUTI5NSAxMiAyNTcgLTlRMjE5IC0zMCAxOTQgLTY4VjIwMFpNMzExIC0xMDlRMzQ3IC0xMDkgMzc0LjUgLTEyN1E0MDIgLTE0NSA0MTggLTE3N1E0MzQgLTIwOSA0MzQgLTI1MFE0MzQgLTI5MSA0MTguNSAtMzIzUTQwMyAtMzU1IDM3NS41IC0zNzIuNVEzNDggLTM5MCAzMTIgLTM5MFEyNzggLTM5MCAyNTEgLTM3MlEyMjQgLTM1NCAyMDkgLTMyMi41UTE5NCAtMjkxIDE5NCAtMjUwUTE5NCAtMjA5IDIwOSAtMTc3UTIyNCAtMTQ1IDI1MC41IC0xMjdRMjc3IC0xMDkgMzExIC0xMDlaIE02MzQgMFYtNTAwSDc2NlYtNDA4UTc5NyAtNDU1IDg0NC41IC00NzguNVE4OTIgLTUwMiA5NDMgLTUwMlYtMzc0UTg5NyAtMzc0IDg1Ni41IC0zNjNRODE2IC0zNTIgNzkxIC0zMjdRNzY2IC0zMDIgNzY2IC0yNjNWMFogTTEyMTUgMTJRMTE0MSAxMiAxMDg0IC0yMS41UTEwMjcgLTU1IDk5NC41IC0xMTRROTYyIC0xNzMgOTYyIC0yNTBROTYyIC0zMjcgOTk1LjUgLTM4NlExMDI5IC00NDUgMTA4Ny41IC00NzguNVExMTQ2IC01MTIgMTIyMiAtNTEyUTEyODggLTUxMiAxMzQzLjUgLTQ3Ny41UTEzOTkgLTQ0MyAxNDMyLjUgLTM3Ni41UTE0NjYgLTMxMCAxNDY2IC0yMTVIMTEwMFExMTA1IC0xNjUgMTE0MyAtMTM1LjVRMTE4MSAtMTA2IDEyMjkgLTEwNlExMjcwIC0xMDYgMTI5NiAtMTIzLjVRMTMyMiAtMTQxIDEzMzYgLTE2OUwxNDU0IC0xMjNRMTQzMyAtODEgMTM5OS41IC01MC41UTEzNjYgLTIwIDEzMjAgLTRRMTI3NCAxMiAxMjE1IDEyWk0xMTA3IC0zMTNIMTMyM1ExMzIwIC0zNDQgMTMwMyAtMzYzUTEyODYgLTM4MiAxMjYzIC0zOTFRMTI0MCAtNDAwIDEyMTggLTQwMFExMTk3IC00MDAgMTE3Mi41IC0zOTEuNVExMTQ4IC0zODMgMTEyOS41IC0zNjRRMTExMSAtMzQ1IDExMDcgLTMxM1ogTTE3MTggMTJRMTY0OSAxMiAxNTk4LjUgLTIwUTE1NDggLTUyIDE1MjAgLTExMVExNDkyIC0xNzAgMTQ5MiAtMjUwUTE0OTIgLTMzMSAxNTIwIC0zODkuNVExNTQ4IC00NDggMTU5OC41IC00ODBRMTY0OSAtNTEyIDE3MTggLTUxMlExNzY3IC01MTIgMTgwNS41IC00OTEuNVExODQ0IC00NzEgMTg2OCAtNDMzVi03MDBIMjAwMFYwSDE4NzVMMTg3MSAtNzBRMTg0NiAtMzEgMTgwNyAtOS41UTE3NjggMTIgMTcxOCAxMlpNMTc1MiAtMTA5UTE3ODUgLTEwOSAxODEwLjUgLTEyNS41UTE4MzYgLTE0MiAxODUxIC0xNzJRMTg2NiAtMjAyIDE4NjggLTI0MFYtMjYwUTE4NjYgLTI5OCAxODUxIC0zMjcuNVExODM2IC0zNTcgMTgxMCAtMzczLjVRMTc4NCAtMzkwIDE3NTEgLTM5MFExNzE1IC0zOTAgMTY4Ny41IC0zNzIuNVExNjYwIC0zNTUgMTY0NC41IC0zMjNRMTYyOSAtMjkxIDE2MjkgLTI1MFExNjI5IC0yMDkgMTY0NSAtMTc3UTE2NjEgLTE0NSAxNjg4LjUgLTEyN1ExNzE2IC0xMDkgMTc1MiAtMTA5WiBNMjY1MSAwVi01MDBIMjc4M1YtNDA4UTI4MTQgLTQ1NSAyODYxLjUgLTQ3OC41UTI5MDkgLTUwMiAyOTYwIC01MDJWLTM3NFEyOTE0IC0zNzQgMjg3My41IC0zNjNRMjgzMyAtMzUyIDI4MDggLTMyN1EyNzgzIC0zMDIgMjc4MyAtMjYzVjBaIE0zMTU4IDEyUTMwNjggMTIgMzAxOC41IC0yOFEyOTY5IC02OCAyOTY5IC0xNDFRMjk2OSAtMjIxIDMwMjIuNSAtMjYxLjVRMzA3NiAtMzAyIDMxNzMgLTMwMkgzMjkxUTMyODQgLTM0OCAzMjYyIC0zNzIuNVEzMjQwIC0zOTcgMzE5OSAtMzk3UTMxNjcgLTM5NyAzMTQxIC0zODNRMzExNSAtMzY5IDMwOTcgLTM0MEwyOTgxIC0zODBRMjk5NSAtNDEyIDMwMjIgLTQ0Mi41UTMwNDkgLTQ3MyAzMDkyLjUgLTQ5Mi41UTMxMzYgLTUxMiAzMTk5IC01MTJRMzI3NSAtNTEyIDMzMjUuNSAtNDgzUTMzNzYgLTQ1NCAzNDAwLjUgLTQwMS41UTM0MjUgLTM0OSAzNDI0IC0yNzdMMzQyMSAwSDMyOThMMzI5NiAtNThRMzI3NyAtMjQgMzI0Mi41IC02UTMyMDggMTIgMzE1OCAxMlpNMzE4MCAtOThRMzIxMiAtOTggMzIzOCAtMTEzUTMyNjQgLTEyOCAzMjc5IC0xNTJRMzI5NCAtMTc2IDMyOTQgLTIwMlYtMjA0SDMyMTlRMzE1NCAtMjA0IDMxMjkgLTE4OC41UTMxMDQgLTE3MyAzMTA0IC0xNDVRMzEwNCAtMTIzIDMxMjQgLTExMC41UTMxNDQgLTk4IDMxODAgLTk4WiIvPjxnPjxwYXRoIGZpbGw9IiMxMjEzMTkiIGQ9Ik0yMzEwLjUgLTUxMS42Vi0zODkuMDFRMjI4NC4zIC0zODUuNzcgMjI2Mi41IC0zNzJRMjIzNCAtMzU0IDIyMTggLTMyMi41UTIyMDIgLTI5MSAyMjAyIC0yNTBRMjIwMiAtMjA5IDIyMTggLTE3Ny41UTIyMzQgLTE0NiAyMjYzIC0xMjhRMjI4NC41NCAtMTE0LjYzIDIzMTAuNSAtMTExLjE5VjExLjQ5UTIyNDUuNjYgNy44NyAyMTkzLjUgLTIxLjVRMjEzNCAtNTUgMjEwMC41IC0xMTRRMjA2NyAtMTczIDIwNjcgLTI1MFEyMDY3IC0zMjcgMjEwMCAtMzg2UTIxMzMgLTQ0NSAyMTkyIC00NzguNVEyMjQ0LjUyIC01MDguMzIgMjMxMC41IC01MTEuNloiLz48cGF0aCBmaWxsPSJ1cmwoI3BnbCkiIGQ9Ik0yMzQ0LjUgMTEuNjRWLTExMC44M1EyMzcyLjAyIC0xMTMuODcgMjM5NCAtMTI4UTI0MjIgLTE0NiAyNDM3LjUgLTE3Ny41UTI0NTMgLTIwOSAyNDUzIC0yNTBRMjQ1MyAtMjkxIDI0MzcgLTMyMi41UTI0MjEgLTM1NCAyMzkyLjUgLTM3MlEyMzcwLjkzIC0zODUuNjIgMjM0NC41IC0zODguOTNWLTUxMS41NlEyNDEwLjggLTUwOC4xNCAyNDYzIC00NzguNVEyNTIyIC00NDUgMjU1NSAtMzg2UTI1ODggLTMyNyAyNTg4IC0yNTBRMjU4OCAtMTczIDI1NTUgLTExNFEyNTIyIC01NSAyNDYzLjUgLTIxLjVRMjQxMS4wNCA4LjU0IDIzNDQuNSAxMS42NFoiLz48L2c+PC9zdmc+" width="3362" height="900" alt="predora">
       <a class="close" href="#schliessen" data-i="lg_close">Schließen</a>
     </div>
-    <div class="lg">
-      <h1 id="lg-h" data-i="lg_h">Anmelden</h1>
-      <p class="lg-err" id="lg-err" role="alert" hidden></p>
-      <form method="post" action="https://login.predora.ai/api/login/form">
-        <label><span data-i="lg_mail">E-Mail</span><input type="email" name="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-        <label><span data-i="lg_pw">Passwort</span><input type="password" name="password" required autocomplete="current-password"></label>
-        <button type="submit" data-i="lg_btn">Anmelden</button>
-      </form>
-      <p class="lg-more"><a href="https://login.predora.ai/" data-i="lg_more">Mit Passkey anmelden oder Passwort vergessen</a></p>
+    <div class="lgx-body">
+      <div class="lgx-form">
+        <p class="lgx-k rise" style="transition-delay:.30s">Login</p>
+        <h1 id="lg-h" class="rise" style="transition-delay:.38s"><span data-i="lg_h">Schön, dich zu sehen</span><i>.</i></h1>
+        <p class="lgx-err" id="lg-err" role="alert" hidden></p>
+        <form id="lg-f" method="post" action="https://login.predora.ai/api/login/form">
+          <label class="rise" style="transition-delay:.48s"><span data-i="lg_mail">E-Mail</span><input type="email" name="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+          <label class="rise" style="transition-delay:.56s"><span data-i="lg_pw">Passwort</span><input type="password" name="password" required autocomplete="current-password"></label>
+          <div class="lgx-go rise" style="transition-delay:.64s"><button type="submit" data-i="lg_btn">Anmelden</button><a class="lgx-more" href="https://login.predora.ai/" data-i="lg_more">Passkey nutzen oder Passwort vergessen</a></div>
+        </form>
+      </div>
+      <svg class="lgx-o" id="lg-o" viewBox="2020 -560 615 620" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="lgog" gradientUnits="userSpaceOnUse" x1="0" y1="-512" x2="0" y2="12"><stop offset="0" stop-color="#B7261D"/><stop offset="0.125" stop-color="#C93222"/><stop offset="0.25" stop-color="#DC3D27"/><stop offset="0.375" stop-color="#EA4C29"/><stop offset="0.5" stop-color="#EE6024"/><stop offset="0.625" stop-color="#F37520"/><stop offset="0.75" stop-color="#F68721"/><stop offset="0.875" stop-color="#F69825"/><stop offset="1" stop-color="#F7A928"/></linearGradient></defs>
+        <g id="lg-w"><g id="lg-l"><path fill="#121319" d="M2310.5 -511.6V-389.01Q2284.3 -385.77 2262.5 -372Q2234 -354 2218 -322.5Q2202 -291 2202 -250Q2202 -209 2218 -177.5Q2234 -146 2263 -128Q2284.54 -114.63 2310.5 -111.19V11.49Q2245.66 7.87 2193.5 -21.5Q2134 -55 2100.5 -114Q2067 -173 2067 -250Q2067 -327 2100 -386Q2133 -445 2192 -478.5Q2244.52 -508.32 2310.5 -511.6Z"/></g><g id="lg-r"><path fill="url(#lgog)" d="M2344.5 11.64V-110.83Q2372.02 -113.87 2394 -128Q2422 -146 2437.5 -177.5Q2453 -209 2453 -250Q2453 -291 2437 -322.5Q2421 -354 2392.5 -372Q2370.93 -385.62 2344.5 -388.93V-511.56Q2410.8 -508.14 2463 -478.5Q2522 -445 2555 -386Q2588 -327 2588 -250Q2588 -173 2555 -114Q2522 -55 2463.5 -21.5Q2411.04 8.54 2344.5 11.64Z"/></g></g>
+      </svg>
     </div>
   </div>
 </section>
@@ -340,9 +366,9 @@ function eOut3(u){return 1-Math.pow(1-u,3);}
 
 /* Sprachen – ohne Cookies und ohne Speicher im Browser; die Wahl steht nur in der Adresse (?lang=…) */
 var T={
- de:{desc:"Predora präsentiert: Ora.",nav:"Kontakt",login:"Login",lg_close:"Schließen",lg_h:"Anmelden",lg_mail:"E-Mail",lg_pw:"Passwort",lg_btn:"Anmelden",lg_more:"Mit Passkey anmelden oder Passwort vergessen",lg_falsch:"E-Mail oder Passwort stimmt nicht.",lg_gesperrt:"Zu viele Versuche. Bitte warte einige Minuten.",kicker:"Predora präsentiert",head:"Ora fängt bald bei dir an",reach:"Lerne Ora vor allen anderen kennen:",imp:"Impressum",ds:"Datenschutz"},
- en:{desc:"Predora presents: Ora.",nav:"Contact",login:"Login",lg_close:"Close",lg_h:"Sign in",lg_mail:"Email",lg_pw:"Password",lg_btn:"Sign in",lg_more:"Use a passkey or reset your password",lg_falsch:"Email or password is incorrect.",lg_gesperrt:"Too many attempts. Please wait a few minutes.",kicker:"Predora presents",head:"Ora joins your team soon",reach:"Be the first to meet Ora:",imp:"Legal notice (German)",ds:"Privacy policy (German)"},
- es:{desc:"Predora presenta: Ora.",nav:"Contacto",login:"Login",lg_close:"Cerrar",lg_h:"Iniciar sesión",lg_mail:"Correo electrónico",lg_pw:"Contraseña",lg_btn:"Iniciar sesión",lg_more:"Usar una passkey o restablecer la contraseña",lg_falsch:"El correo o la contraseña no son correctos.",lg_gesperrt:"Demasiados intentos. Espera unos minutos.",kicker:"Predora presenta",head:"Ora llega pronto a tu equipo",reach:"Conoce a Ora antes que nadie:",imp:"Aviso legal (en alemán)",ds:"Privacidad (en alemán)"}
+ de:{desc:"Predora präsentiert: Ora.",nav:"Kontakt",login:"Login",lg_close:"Schließen",lg_h:"Schön, dich zu sehen",lg_mail:"E-Mail",lg_pw:"Passwort",lg_btn:"Anmelden",lg_more:"Passkey nutzen oder Passwort vergessen",lg_falsch:"E-Mail oder Passwort stimmt nicht.",lg_gesperrt:"Zu viele Versuche. Bitte warte einige Minuten.",kicker:"Predora präsentiert",head:"Ora fängt bald bei dir an",reach:"Lerne Ora vor allen anderen kennen:",imp:"Impressum",ds:"Datenschutz"},
+ en:{desc:"Predora presents: Ora.",nav:"Contact",login:"Login",lg_close:"Close",lg_h:"Good to see you",lg_mail:"Email",lg_pw:"Password",lg_btn:"Sign in",lg_more:"Use a passkey or reset your password",lg_falsch:"Email or password is incorrect.",lg_gesperrt:"Too many attempts. Please wait a few minutes.",kicker:"Predora presents",head:"Ora joins your team soon",reach:"Be the first to meet Ora:",imp:"Legal notice (German)",ds:"Privacy policy (German)"},
+ es:{desc:"Predora presenta: Ora.",nav:"Contacto",login:"Login",lg_close:"Cerrar",lg_h:"Qué bueno verte",lg_mail:"Correo electrónico",lg_pw:"Contraseña",lg_btn:"Iniciar sesión",lg_more:"Usar una passkey o restablecer la contraseña",lg_falsch:"El correo o la contraseña no son correctos.",lg_gesperrt:"Demasiados intentos. Espera unos minutos.",kicker:"Predora presenta",head:"Ora llega pronto a tu equipo",reach:"Conoce a Ora antes que nadie:",imp:"Aviso legal (en alemán)",ds:"Privacidad (en alemán)"}
 };
 var els=[].slice.call(D.querySelectorAll("[data-i]")),btns=[].slice.call(D.querySelectorAll(".lang button"));
 var mD=D.querySelector('meta[name="description"]'),oD=D.querySelector('meta[property="og:description"]');
@@ -360,13 +386,79 @@ try{var q=new URLSearchParams(location.search).get("lang");if(q&&T[q])start=q;el
 if(start!=="de")setLang(start,false);
 btns.forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-l"),true);});});
 
-/* Login: Das Formular geht an login.predora.ai. Schlägt die Anmeldung fehl, kommt man mit ?login=… zurück. */
-var lgErr=D.getElementById("lg-err"),lgCode=null;
-function lgShow(){if(!lgErr)return;if(lgCode){var t=T[H.lang]||T.de;lgErr.textContent=t["lg_"+lgCode]||T.de["lg_"+lgCode];lgErr.hidden=false;}else lgErr.hidden=true;}
-try{var lp=new URLSearchParams(location.search).get("login");if(lp==="falsch"||lp==="gesperrt"){lgCode=lp;var lu=new URL(location.href);lu.searchParams.delete("login");history.replaceState(null,"",lu.pathname+lu.search+lu.hash);}}catch(e){}
-lgShow();onLang=(function(prev){return function(){if(prev)prev();lgShow();};})(onLang);
-function lgFocus(){if(location.hash==="#login"){var f=D.querySelector("#login input[name=email]");if(f)try{f.focus();}catch(e){}}}
-window.addEventListener("hashchange",lgFocus);lgFocus();
+/* Login: Das Formular geht an login.predora.ai. Schlägt die Anmeldung fehl, kommt man mit ?login=… zurück.
+   Auf dem Blatt lebt das o: Die Hälften kommen gegenläufig, am Tag atmet die Fuge. Beim Passwort wird es Nacht und sie schließt sich.
+   Beim Anmelden steht der Tag, und es geht durch das o hindurch. Mit „Bewegung reduzieren" steht alles still. */
+(function(){
+  var sec=D.getElementById("login"),box=D.getElementById("lgx"),form=D.getElementById("lg-f"),o=D.getElementById("lg-o"),err=D.getElementById("lg-err");
+  if(!sec||!box||!form||!o)return;
+  var gW=D.getElementById("lg-w"),gL=D.getElementById("lg-l"),gR=D.getElementById("lg-r"),GS=[].slice.call(o.querySelectorAll("#lgog stop"));
+  var mail=form.querySelector("input[name=email]"),pw=form.querySelector("input[name=password]");
+  var calm=false;try{calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+  var code=null;
+  try{var lp=new URLSearchParams(location.search).get("login");if(lp==="falsch"||lp==="gesperrt"){code=lp;var lu=new URL(location.href);lu.searchParams.delete("login");history.replaceState(null,"",lu.pathname+lu.search+lu.hash);}}catch(e){}
+  function showErr(){if(!err)return;if(code){var t=T[H.lang]||T.de;err.textContent=t["lg_"+code]||T.de["lg_"+code];err.hidden=false;}else err.hidden=true;}
+  showErr();onLang=(function(prev){return function(){if(prev)prev();showErr();};})(onLang);
+
+  function cl(v,a,b){return v<a?a:v>b?b:v;}
+  function sm(a,b,v){v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v);}
+  function expo(u){return u>=1?1:1-Math.pow(2,-10*u);}
+  function quint(u){return u<.5?16*u*u*u*u*u:1-Math.pow(-2*u+2,5)/2;}
+  var BR=[[0,183,38,29],[1/3,232,69,42],[2/3,245,124,31],[1,247,169,40]],NI=[23,21,27],EM=[132,28,22],lastKey="";
+  function brandAt(x){for(var i=1;i<BR.length;i++){if(x<=BR[i][0]+1e-9){var a=BR[i-1],b=BR[i],v=(x-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v,a[3]+(b[3]-a[3])*v];}}return [247,169,40];}
+  function hex(c){return "#"+c.map(function(x){x=Math.round(cl(x,0,255));return (x<16?"0":"")+x.toString(16);}).join("");}
+  /* day: 1 = Tag, 0 = Nacht – dieselbe Rechnung wie beim o auf der Bühne */
+  function paint(day){
+    var f=-.22+1.62*day,w=1-day,hs=[];
+    for(var i=0;i<GS.length;i++){
+      var x=i/(GS.length-1),lit=1-sm(f-.32,f+.32,1-x),d=brandAt(x*(1-.6*w)),A=lit<.5?NI:EM,B=lit<.5?EM:d,v=lit<.5?lit*2:(lit-.5)*2;
+      hs.push(hex([A[0]+(B[0]-A[0])*v,A[1]+(B[1]-A[1])*v,A[2]+(B[2]-A[2])*v]));
+    }
+    var key=hs.join("");if(key!==lastKey){lastKey=key;for(var j=0;j<GS.length;j++)GS[j].setAttribute("stop-color",hs[j]);}
+    return (1-day)*-11;
+  }
+  var CX=2327.5,CY=-250,raf=0,last=0,day=1,dayT=1,openAt=0,flyAt=0,sEnd=1,sent=false;
+  function frame(now){
+    raf=0;if(location.hash!=="#login"&&!flyAt)return;
+    var dt=last?Math.min(.05,(now-last)/1000):1/60;last=now;
+    day+=(dayT-day)*Math.min(1,dt*(dayT<day?2.6:3.4));if(Math.abs(dayT-day)<.002)day=dayT;
+    var dx=paint(day),a=calm?1:expo(cl((now-openAt)/1250,0,1)),br=calm?0:Math.sin(now/1700)*1.5*day*a;
+    gL.setAttribute("transform","translate("+(-dx-br).toFixed(2)+" "+((1-a)*-780).toFixed(1)+")");
+    gR.setAttribute("transform","translate("+(dx+br).toFixed(2)+" "+((1-a)*780).toFixed(1)+")");
+    if(flyAt){
+      var u=quint(cl((now-flyAt)/900,0,1)),sc=Math.pow(sEnd,u);
+      gW.setAttribute("transform","translate("+CX+" "+CY+") scale("+sc.toFixed(4)+") translate("+(-CX)+" "+(-CY)+")");
+      if(u>=1){send();return;}
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function go(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}
+  function send(){if(sent)return;sent=true;try{form.submit();}catch(e){}}
+  function open(){
+    if(location.hash==="#login"){
+      sent=false;flyAt=0;dayT=1;gW.removeAttribute("transform");box.classList.remove("fly");sec.classList.remove("flug");
+      var quiet=calm||!!code;box.classList.toggle("still",quiet);
+      openAt=performance.now()-(quiet?9000:0);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){box.classList.add("on");});});
+      go();
+      setTimeout(function(){if(location.hash==="#login"&&D.activeElement!==pw)try{mail.focus({preventScroll:true});}catch(e){}},quiet?60:900);
+    }else box.classList.remove("on");
+  }
+  pw.addEventListener("focus",function(){dayT=0;});
+  pw.addEventListener("blur",function(){if(!flyAt)dayT=1;});
+  form.addEventListener("submit",function(e){
+    if(calm||flyAt||sent)return;
+    e.preventDefault();
+    var r=o.getBoundingClientRect(),unit=r.width/615,x=r.left+(CX-2020)*unit,y=r.top+(CY+560)*unit;
+    var far=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
+    sEnd=Math.max(4,far/(112*unit)*1.12);
+    dayT=1;box.classList.add("fly");sec.classList.add("flug");sec.scrollTop=0;flyAt=performance.now();go();
+    setTimeout(send,1500);
+  });
+  window.addEventListener("hashchange",open);
+  window.addEventListener("pageshow",function(e){if(e.persisted)open();});
+  open();
+})();
 
 D.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&(location.hash==="#impressum"||location.hash==="#datenschutz"||location.hash==="#login"))location.hash="schliessen";
